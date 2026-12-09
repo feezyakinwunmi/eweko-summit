@@ -1,3 +1,13 @@
+// Next edition details. Update these when the date and venue are confirmed.
+export const summitEvent = {
+  year: 2027,
+  date: "Date to be announced",
+  dateShort: "2027 · Date TBA",
+  venue: "Venue to be announced",
+  venueDetail: "Host location will be confirmed soon",
+  venueShort: "Venue TBA",
+};
+
 export const summitPillars = [
 {
 number: "01",
@@ -59,7 +69,7 @@ export const agenda = [
     type: "Opening",
     title: "Opening / Welcome",
     description:
-      "Welcome participants and officially open EAS 2026.",
+      "Welcome participants and officially open EAS 2027.",
     lead: "Moderator",
   },
   {
@@ -101,15 +111,10 @@ export const agenda = [
     time: "10:50 AM",
     duration: "30 mins",
     type: "Panel 01",
-    title: "Panel Session I: Produce More : Loss Less",
+    title: "Panel Session I: Produce More, Lose Less",
     description:
       "To explore practical strategies for increasing food production while reducing post-harvest losses through climate-smart practices, technology, storage, market linkages, and value-chain collaboration.",
     lead: "Moderator",
-    panelists: [
-      "Panelist 01",
-      "Panelist 02",
-      "Panelist 03",
-    ],
   },
   {
     time: "11:20 AM",
@@ -138,11 +143,6 @@ export const agenda = [
     description:
       "Explore practical ways to unlock finance, strengthen market access, and leverage technology to help agribusinesses scale, become investment-ready, reduce food losses, and build a more resilient food system.",
     lead: "Moderator",
-    panelists: [
-      "Panelist 01",
-      "Panelist 02",
-      "Panelist 03",
-    ],
   },
   {
     time: "12:30 PM",
@@ -192,7 +192,7 @@ export const agenda = [
     type: "Stakeholder Dialogue",
     title: "Panel IV: Stakeholder Dialogue – Building Actionable Partnerships",
     description:
-      "What enabling policies, infrastructure and institutional actions are needed to strengthen food production, reduce losses and improve market systems?",
+      "How do we turn the day's conversations into partnerships, pilots and commitments that carry on after the summit?",
     lead: "Moderator",
     panelists: [
       "Government / Policymakers",
@@ -214,7 +214,7 @@ export const agenda = [
     time: "2:30 PM",
     duration: "15 mins",
     type: "Communiqué",
-    title: "Presentation of EAS 2026 Communiqué / Key Recommendations",
+    title: "Presentation of EAS 2027 Communiqué / Key Recommendations",
     description:
       "Summary of key discussions, priority recommendations and proposed next steps.",
     lead: "Rapporteur / EAS Secretariat",

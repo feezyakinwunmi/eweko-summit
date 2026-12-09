@@ -1,143 +1,126 @@
 import Link from "next/link";
 import {
-ArrowUpRight,
-BriefcaseBusiness,
-Building2,
-Landmark,
-Sprout,
-Users,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Building2,
+  Landmark,
+  Sprout,
+  Users,
 } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import { summitEvent } from "@/data/summit";
+
+const notifyMeLink =
+  "mailto:summit@ewekoaggregate.com?subject=EAS%202027%20Registration%20Interest&body=Hello%20Eweko%20Team%2C%0A%0AI%20would%20like%20to%20be%20notified%20when%20registration%20for%20the%20Eweko%20Agribusiness%20Summit%202027%20opens.%0A%0AName%3A%20%0AOrganisation%3A%20%0APhone%3A%20%0A%0AThank%20you.";
 
 const audiences = [
-{
-icon: Sprout,
-title: "Farmers & Producers",
-text: "Bring your production realities, challenges, opportunities and experiences to the conversation.",
-},
-{
-icon: BriefcaseBusiness,
-title: "Agribusinesses",
-text: "Connect with buyers, investors, technology providers, farmers and potential partners.",
-},
-{
-icon: Landmark,
-title: "Finance & Investment",
-text: "Explore opportunities across production, working capital, logistics, processing and infrastructure.",
-},
-{
-icon: Building2,
-title: "Government & Institutions",
-text: "Contribute to practical policy, infrastructure and institutional solutions.",
-},
-{
-icon: Users,
-title: "Technology & Research",
-text: "Demonstrate solutions and contribute evidence to the food-system conversation.",
-},
+  {
+    icon: Sprout,
+    title: "Farmers and producers",
+    text: "Bring what you see on the ground: the problems, the opportunities and what has worked for you.",
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Agribusinesses",
+    text: "Meet buyers, investors, technology providers, farmers and possible partners.",
+  },
+  {
+    icon: Landmark,
+    title: "Finance and investment",
+    text: "Find opportunities in production, working capital, logistics, processing and infrastructure.",
+  },
+  {
+    icon: Building2,
+    title: "Government and institutions",
+    text: "Help shape practical policy, infrastructure and institutional fixes.",
+  },
+  {
+    icon: Users,
+    title: "Technology and research",
+    text: "Show your solutions and bring evidence to the conversation.",
+  },
 ];
 
 export default function RegisterPage() {
-return (
-<> <PageHero
-     eyebrow="Attend EAS 2026"
-     title="Be in the room where food-system solutions are shaped."
-     description="EAS 2026 brings together farmers, enterprises, markets, finance, technology, policy and research for one practical day of dialogue and action."
-   />
+  return (
+    <>
+      <PageHero
+        eyebrow="Attend EAS 2027"
+        title="Be in the room where the food system gets fixed"
+        description="Farmers, businesses, buyers, lenders, technology providers, policymakers and researchers, together for one practical day of talking and doing."
+      />
 
+      <section className="section-space">
+        <div className="container-eas">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-medium text-[#4a7339]">Registration</p>
 
-  <section className="section-space">
-    <div className="container-eas">
-      <div className="mx-auto max-w-3xl text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#558244]">
-          Registration
-        </p>
+            <h2 className="display-heading mt-4 text-4xl text-[#102414] sm:text-5xl">
+              Registration for EAS 2027 opens soon
+            </h2>
 
-        <h2 className="display-heading mt-4 text-4xl font-semibold text-[#102414] sm:text-5xl">
-          Reserve your place at EAS 2026.
-        </h2>
+            <p className="mt-5 text-base leading-7 text-[#5c665c]">
+              We&apos;re still confirming the date and venue. We expect around
+              250 to 300 people in person, with more joining online. Leave us
+              your details and we&apos;ll tell you as soon as registration
+              opens.
+            </p>
 
-        <p className="mt-6 text-base leading-8 text-[#667066]">
-          Physical participation is expected to include approximately
-          250–300 participants, with additional virtual participation.
-          Registration details will be managed through the official Eweko
-          registration channel.
-        </p>
-
-        <Link
-          href="https://forms.gle/WiLHN4KP8P5V2G1Q7"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#558244] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#466e38]"
-        >
-          Register now
-          <ArrowUpRight size={17} />
-        </Link>
-      </div>
-
-      <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {audiences.map((item) => {
-          const Icon = item.icon;
-
-          return (
-            <div
-              key={item.title}
-              className="card-hover rounded-[1.5rem] border border-black/8 p-7"
+            <Link
+              href={notifyMeLink}
+              className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#558244] px-6 text-sm font-medium text-white transition-colors hover:bg-[#466e38]"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8efe3] text-[#558244]">
-                <Icon size={21} />
+              Tell me when registration opens
+              <ArrowUpRight size={16} strokeWidth={1.5} />
+            </Link>
+          </div>
+
+          <div className="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {audiences.map(({ icon: Icon, title, text }) => (
+              <div
+                key={title}
+                className="card-hover rounded-2xl border border-black/[0.08] bg-white p-6 sm:p-7"
+              >
+                <Icon size={20} strokeWidth={1.5} className="text-[#558244]" />
+                <h3 className="mt-6 text-lg font-medium text-[#102414]">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#5c665c]">{text}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <h3 className="mt-7 text-xl font-bold text-[#102414]">
-                {item.title}
-              </h3>
+      <section className="bg-[#f5f3ea] py-16 md:py-20">
+        <div className="container-eas grid gap-10 md:grid-cols-3">
+          <div>
+            <p className="text-sm font-medium text-[#4a7339]">Date</p>
+            <p className="display-heading mt-3 text-2xl text-[#102414]">
+              {summitEvent.date}
+            </p>
+            <p className="mt-1 text-sm text-[#5c665c]">{summitEvent.year}</p>
+          </div>
 
-              <p className="mt-3 text-sm leading-7 text-[#667066]">
-                {item.text}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </section>
+          <div>
+            <p className="text-sm font-medium text-[#4a7339]">Venue</p>
+            <p className="display-heading mt-3 text-2xl text-[#102414]">
+              {summitEvent.venue}
+            </p>
+            <p className="mt-1 text-sm text-[#5c665c]">
+              {summitEvent.venueDetail}
+            </p>
+          </div>
 
-  <section className="bg-[#f5f3ea] py-20 md:py-28">
-    <div className="container-eas grid gap-10 md:grid-cols-3">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-[#558244]">
-          Date
-        </p>
-        <p className="mt-3 text-2xl font-bold text-[#102414]">
-          4 November 2026
-        </p>
-      </div>
-
-      <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-[#558244]">
-          Venue
-        </p>
-        <p className="mt-3 text-2xl font-bold text-[#102414]">
-          Olatunji Bello Auditorium
-        </p>
-        <p className="mt-1 text-sm text-[#667066]">
-          LASU Epe Campus, Epe, Lagos
-        </p>
-      </div>
-
-      <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-[#558244]">
-          Format
-        </p>
-        <p className="mt-3 text-2xl font-bold text-[#102414]">
-          Hybrid
-        </p>
-        <p className="mt-1 text-sm text-[#667066]">
-          Physical + virtual participation
-        </p>
-      </div>
-    </div>
-  </section>
-</>
-
-
-);
+          <div>
+            <p className="text-sm font-medium text-[#4a7339]">Format</p>
+            <p className="display-heading mt-3 text-2xl text-[#102414]">
+              Hybrid
+            </p>
+            <p className="mt-1 text-sm text-[#5c665c]">In person and online</p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }

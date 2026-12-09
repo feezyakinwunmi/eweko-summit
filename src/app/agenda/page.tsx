@@ -2,135 +2,108 @@ import { CalendarDays, Clock3, MapPin } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import SummitCTA from "@/components/SummitCTA";
-import { agenda } from "@/data/summit";
+import { agenda, summitEvent } from "@/data/summit";
 
 export default function AgendaPage() {
-return (
-<> <PageHero
-     eyebrow="Programme"
-     title="A day designed for conversation, connection and action."
-     description="Explore the EAS 2026 programme, from opening remarks and keynote sessions to solution showcases, stakeholder dialogue and the final call to action."
-   />
+  return (
+    <>
+      <PageHero
+        eyebrow="Programme"
+        title="A day for conversation, connection and action"
+        description="From the opening remarks and keynotes to the solution showcases, the stakeholder dialogue and the closing call to action, here's how the day is expected to run."
+      />
 
-
-  <section className="section-space">
-    <div className="container-eas">
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl bg-[#f5f3ea] p-6">
-          <CalendarDays className="text-[#558244]" size={22} />
-          <p className="mt-5 text-xs font-bold uppercase tracking-wider text-[#667066]">
-            Date
-          </p>
-          <p className="mt-2 font-bold text-[#102414]">
-            4 November 2026
-          </p>
-        </div>
-
-        <div className="rounded-2xl bg-[#f5f3ea] p-6">
-          <Clock3 className="text-[#558244]" size={22} />
-          <p className="mt-5 text-xs font-bold uppercase tracking-wider text-[#667066]">
-            Format
-          </p>
-          <p className="mt-2 font-bold text-[#102414]">
-            One-day hybrid summit
-          </p>
-        </div>
-
-        <div className="rounded-2xl bg-[#f5f3ea] p-6">
-          <MapPin className="text-[#558244]" size={22} />
-          <p className="mt-5 text-xs font-bold uppercase tracking-wider text-[#667066]">
-            Venue
-          </p>
-          <p className="mt-2 font-bold text-[#102414]">
-            LASU Epe Campus
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-16">
-        <SectionHeading
-          eyebrow="4 November 2026"
-          title="Summit Agenda"
-          description="The programme combines keynote perspectives, practical panels, solution showcases, networking and a final action framework."
-        />
-
-        <div className="mt-12">
-          {agenda.map((item, index) => (
-            <div
-              key={`${item.time}-${item.title}`}
-              className="group grid gap-4 border-t border-black/10 py-7 md:grid-cols-[180px_1fr_auto] md:gap-8"
-            >
-              <div>
-                <p className="text-sm font-bold text-[#558244]">
-                  {item.time}
-                </p>
-                <p className="mt-1 text-xs text-[#9aa19a]">
-                  {item.duration}
-                </p>
+      <section className="section-space">
+        <div className="container-eas">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              { icon: CalendarDays, label: "Date", value: summitEvent.date },
+              { icon: Clock3, label: "Format", value: "One-day hybrid summit" },
+              { icon: MapPin, label: "Venue", value: summitEvent.venue },
+            ].map(({ icon: Icon, label, value }) => (
+              <div key={label} className="rounded-2xl bg-[#f5f3ea] p-6">
+                <Icon size={20} strokeWidth={1.5} className="text-[#558244]" />
+                <p className="mt-5 text-sm text-[#5c665c]">{label}</p>
+                <p className="mt-1 font-medium text-[#102414]">{value}</p>
               </div>
+            ))}
+          </div>
 
-              <div>
-                <div className="mb-2 inline-flex rounded-full bg-[#e8efe3] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#558244]">
-                  {item.type}
-                </div>
+          <div className="mt-16">
+            <SectionHeading
+              eyebrow="How the day should run"
+              title="Summit agenda"
+              description="This is the expected shape of the day, based on the first summit. We'll confirm the 2027 timings and speakers closer to the date."
+            />
 
-                <h3 className="text-xl font-bold text-[#102414] sm:text-2xl">
-                  {item.title}
-                </h3>
+            <ol className="relative mt-12">
+              <span
+                aria-hidden
+                className="absolute bottom-8 left-[7px] top-8 w-px bg-[#558244]/30 md:left-[187px]"
+              />
 
-                <p className="mt-2 max-w-2xl text-sm leading-7 text-[#667066]">
-                  {item.description}
-                </p>
+              {agenda.map((item, index) => (
+                <li
+                  key={`${item.time}-${item.title}`}
+                  className="relative grid gap-3 py-6 pl-10 md:grid-cols-[160px_1fr] md:gap-12 md:pl-0"
+                >
+                  <span
+                    aria-hidden
+                    className={`absolute left-0 top-8 z-10 h-[15px] w-[15px] rounded-full border-2 border-[#558244] md:left-[180px] ${
+                      index === 0 || index === agenda.length - 1
+                        ? "bg-[#558244]"
+                        : "bg-[#fdfcf8]"
+                    }`}
+                  />
 
-                <div className="mt-5 space-y-3">
-  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-    <span className="text-xs font-bold uppercase tracking-wider text-[#558244]">
-      Lead
-    </span>
+                  <div className="md:pt-1 md:text-right">
+                    <p className="text-sm font-medium text-[#3f6a31] tabular-nums">
+                      {item.time}
+                    </p>
+                    <p className="mt-1 text-xs text-[#7b7266]">
+                      {item.duration}
+                    </p>
+                  </div>
 
-<span className="text-sm font-semibold text-[#102414]">
-  {item.lead}
-</span>
+                  <div className="md:pl-8">
+                    <p className="text-sm text-[#7b7266]">{item.type}</p>
 
+                    <h3 className="mt-1 text-xl font-medium text-[#102414]">
+                      {item.title}
+                    </h3>
 
-  </div>
+                    <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5c665c]">
+                      {item.description}
+                    </p>
 
-{item.panelists && item.panelists.length > 0 && ( <div> <p className="text-xs font-bold uppercase tracking-wider text-[#558244]">
-Panelists </p>
+                    <p className="mt-4 text-sm text-[#5c665c]">
+                      Led by{" "}
+                      <span className="font-medium text-[#102414]">
+                        {item.lead}
+                      </span>
+                    </p>
 
-
-  <div className="mt-2 flex flex-wrap gap-2">
-    {item.panelists.map((panelist) => (
-      <span
-        key={panelist}
-        className="rounded-full bg-[#f5f3ea] px-3 py-2 text-xs font-semibold text-[#667066]"
-      >
-        {panelist}
-      </span>
-    ))}
-  </div>
-</div>
-
-
-)}
-
-</div>
-
-              </div>
-
-              <div className="hidden text-right text-xs font-semibold text-[#c1c6c1] md:block">
-                {String(index + 1).padStart(2, "0")}
-              </div>
-            </div>
-          ))}
+                    {item.panelists && item.panelists.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {item.panelists.map((panelist) => (
+                          <span
+                            key={panelist}
+                            className="rounded-md bg-[#f5f3ea] px-3 py-1.5 text-xs text-[#5c665c]"
+                          >
+                            {panelist}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <SummitCTA title="Want to be part of the programme?" />
-</>
-
-
-);
+      <SummitCTA title="Want to be part of the programme?" />
+    </>
+  );
 }

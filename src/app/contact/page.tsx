@@ -10,27 +10,27 @@ import PageHero from "@/components/PageHero";
 export default function ContactPage() {
 return (
 <> <PageHero
-     eyebrow="Contact EAS"
-     title="Let's talk about the Summit."
-     description="For sponsorship, exhibition, partnership, media, participation and other enquiries, connect with the Eweko Integrated Services team."
+     eyebrow="Contact"
+     title="Let's talk"
+     description="Questions about sponsoring, exhibiting, partnering, media or attending? The Eweko Integrated Services team would be glad to hear from you."
    />
 
 
   <section className="section-space">
     <div className="container-eas grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#558244]">
+        <p className="text-xs font-medium text-[#558244]">
           Eweko Integrated Services Limited
         </p>
 
-        <h2 className="mt-4 text-4xl font-semibold tracking-tight text-[#102414] sm:text-5xl">
-          Start a conversation.
+        <h2 className="mt-4 text-4xl display-heading text-[#102414] sm:text-5xl">
+          Get in touch
         </h2>
 
-        <p className="mt-6 text-base leading-8 text-[#667066]">
-          Whether you are interested in sponsoring the Summit, exhibiting
-          your solution, joining as a partner or participating in the
-          programme, we would be glad to hear from you.
+        <p className="mt-6 text-base leading-8 text-[#5c665c]">
+          Whether you want to sponsor the summit, show your work at the
+          exhibition, come on board as a partner or take part in the
+          programme, drop us a line.
         </p>
 
         <div className="mt-10 space-y-5">
@@ -40,15 +40,11 @@ return (
             </div>
 
             <div>
-              <p className="text-sm font-bold text-[#102414]">
-                Summit Venue
+              <p className="text-sm font-medium text-[#102414]">
+                Venue
               </p>
-              <p className="mt-1 text-sm leading-6 text-[#667066]">
-                Olatunji Bello Auditorium
-                <br />
-                LASU Epe Campus
-                <br />
-                Epe, Lagos State
+              <p className="mt-1 text-sm leading-6 text-[#5c665c]">
+                To be announced. We&apos;ll confirm where EAS 2027 is being held soon
               </p>
             </div>
           </div>
@@ -59,11 +55,11 @@ return (
             </div>
 
             <div>
-              <p className="text-sm font-bold text-[#102414]">
+              <p className="text-sm font-medium text-[#102414]">
                 Email
               </p>
-              <p className="mt-1 text-sm text-[#667066]">
-                Summit contact details will be published here.
+              <p className="mt-1 text-sm text-[#5c665c]">
+                summit@ewekoaggregate.com
               </p>
             </div>
           </div>
@@ -74,25 +70,25 @@ return (
             </div>
 
             <div>
-              <p className="text-sm font-bold text-[#102414]">
+              <p className="text-sm font-medium text-[#102414]">
                 Enquiries
               </p>
-              <p className="mt-1 text-sm text-[#667066]">
-                Sponsorship · Exhibition · Partnership · Media
+              <p className="mt-1 text-sm text-[#5c665c]">
+                Sponsorship, exhibition, partnership and media
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="rounded-[2rem] bg-[#102414] p-7 text-white sm:p-10">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9cc58b]">
-          Quick Links
+      <div className="rounded-3xl bg-[#102414] p-7 text-white sm:p-10">
+        <p className="text-xs font-medium text-[#9cc58b]">
+          Quick links
         </p>
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           {[
-            ["Register for EAS", "/register"],
+            ["Register your interest", "/register"],
             ["Sponsorship", "/sponsorship"],
             ["Exhibition", "/exhibition"],
             ["Agenda", "/agenda"],
@@ -102,7 +98,7 @@ return (
               href={href}
               className="group flex items-center justify-between rounded-xl border border-white/10 p-5 transition hover:bg-white/5"
             >
-              <span className="text-sm font-semibold">
+              <span className="text-sm font-medium">
                 {label}
               </span>
 
@@ -116,10 +112,9 @@ return (
 
         <div className="mt-10 border-t border-white/10 pt-8">
           <p className="text-sm leading-7 text-white/50">
-            EAS is designed as an open, multi-stakeholder platform.
-            Participation or sponsorship does not imply endorsement of any
-            single company, technology, policy position or commercial
-            solution.
+            EAS is open to everyone with a stake in food. Taking part or
+            sponsoring doesn&apos;t mean we endorse any one company,
+            technology, policy position or product.
           </p>
         </div>
       </div>

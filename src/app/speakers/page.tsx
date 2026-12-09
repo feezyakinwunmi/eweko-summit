@@ -8,7 +8,7 @@
 //   CalendarDays,
 //   MapPin,
 //   Mic,
-//   Sparkles,
+//   MessagesSquare,
 //   Users,
 //   X,
 // } from "lucide-react";
@@ -112,43 +112,43 @@
 //     title: "Keynote",
 //     subtitle: "The opening voice",
 //     description:
-//       "One voice. One perspective. A keynote designed to challenge how we think about the future.",
+//       "The opening address on building a food system that is more resilient and inclusive.",
 //     category: "Keynote Speaker",
 //     icon: Mic,
 //   },
 //   {
 //     id: "02",
 //     title: "Panel 01",
-//     subtitle: "Builders & innovators",
+//     subtitle: "Produce more, lose less",
 //     description:
-//       "Builders, founders and innovators discussing the ideas shaping tomorrow.",
+//       "How to grow more and lose less after harvest, through better practice, storage, technology and links to market.",
 //     category: "Panel 01",
-//     icon: Sparkles,
+//     icon: MessagesSquare,
 //   },
 //   {
 //     id: "03",
 //     title: "Panel 02",
-//     subtitle: "Creative & capital",
+//     subtitle: "Finance and markets",
 //     description:
-//       "Exploring Africa's creative, business and investment opportunities.",
+//       "Unlocking money for agribusinesses and connecting them to markets and technology.",
 //     category: "Panel 02",
-//     icon: Sparkles,
+//     icon: MessagesSquare,
 //   },
 //   {
 //     id: "04",
 //     title: "Fireside Chat",
-//     subtitle: "An intimate conversation",
+//     subtitle: "A closer conversation",
 //     description:
-//       "An intimate conversation about leadership, growth and building with purpose.",
+//       "A smaller, more personal conversation with someone working on the food system every day.",
 //     category: "Fireside Chat",
 //     icon: Users,
 //   },
 //   {
 //     id: "05",
 //     title: "Special Guests",
-//     subtitle: "Community voices",
+//     subtitle: "Special guest address",
 //     description:
-//       "Meet some of the people helping move communities and industries forward.",
+//       "Guests sharing the opportunities, the challenges and the way forward.",
 //     category: "Special Guests",
 //     icon: Users,
 //   },
@@ -164,16 +164,14 @@
 //         {/* Decorative rings */}
 //         <div className="pointer-events-none absolute -bottom-40 -right-24 h-96 w-96 rounded-full border border-white/5" />
 //         <div className="pointer-events-none absolute -bottom-24 -right-8 h-64 w-64 rounded-full border border-white/5" />
-//         <div className="pointer-events-none absolute -top-32 -left-32 h-80 w-80 rounded-full bg-[#558244]/10 blur-3xl" />
-
-//         <div className="relative mx-auto max-w-7xl">
+//         //         <div className="relative mx-auto max-w-7xl">
 //           {/* Meta row */}
 //           <div className="mb-10 flex flex-wrap items-center gap-3 sm:mb-14">
-//             <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70 backdrop-blur-md">
+//             <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/70 backdrop-blur-md">
 //               <CalendarDays size={13} />
 //               4 November 2026
 //             </span>
-//             <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70 backdrop-blur-md">
+//             <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/70 backdrop-blur-md">
 //               <MapPin size={13} />
 //               LASU Epe Campus, Lagos
 //             </span>
@@ -181,7 +179,7 @@
 
 //           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
 //             <div>
-//               <p className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.28em] text-white/50">
+//               <p className="mb-6 flex items-center gap-3 text-xs font-medium text-white/50">
 //                 <span className="h-px w-8 bg-white/40" />
 //                 Speakers & Voices
 //               </p>
@@ -197,31 +195,31 @@
 //               <p className="max-w-md text-base leading-7 text-white/60 sm:text-lg">
 //                 Meet the founders, innovators, leaders and creatives coming
 //                 together to share ideas, challenge perspectives and shape what
-//                 comes next at EAS 2026.
+//                 comes next at EAS 2027.
 //               </p>
 
 //               <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/10 pt-6">
 //                 <div>
-//                   <p className="text-3xl font-semibold tracking-tight text-white">
+//                   <p className="text-3xl font-medium tracking-tight text-white">
 //                     {speakers.length}
 //                   </p>
-//                   <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+//                   <p className="mt-1 text-xs font-medium text-white/40">
 //                     Speakers
 //                   </p>
 //                 </div>
 //                 <div>
-//                   <p className="text-3xl font-semibold tracking-tight text-white">
+//                   <p className="text-3xl font-medium tracking-tight text-white">
 //                     {sections.length}
 //                   </p>
-//                   <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+//                   <p className="mt-1 text-xs font-medium text-white/40">
 //                     Programme blocks
 //                   </p>
 //                 </div>
 //                 <div>
-//                   <p className="text-3xl font-semibold tracking-tight text-white">
+//                   <p className="text-3xl font-medium tracking-tight text-white">
 //                     1
 //                   </p>
-//                   <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+//                   <p className="mt-1 text-xs font-medium text-white/40">
 //                     Day together
 //                   </p>
 //                 </div>
@@ -268,7 +266,7 @@
 //                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#102414] text-white">
 //                       <Icon size={18} />
 //                     </span>
-//                     <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-black/40">
+//                     <span className="text-xs font-medium text-black/40">
 //                       {section.id}
 //                     </span>
 //                   </div>
@@ -277,7 +275,7 @@
 //                     <h2 className="text-4xl font-medium tracking-[-0.045em] sm:text-5xl lg:text-6xl">
 //                       {section.title}
 //                     </h2>
-//                     <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-[#558244]">
+//                     <p className="mt-2 text-xs font-medium text-[#558244]">
 //                       {section.subtitle}
 //                     </p>
 //                   </div>
@@ -289,7 +287,7 @@
 
 //                 {/* Keynote — full-width feature */}
 //                 {isKeynote && (
-//                   <article className="group grid overflow-hidden rounded-[2rem] bg-[#111] text-white lg:grid-cols-[1.05fr_0.95fr]">
+//                   <article className="group grid overflow-hidden rounded-3xl bg-[#111] text-white lg:grid-cols-[1.05fr_0.95fr]">
 //                     <div className="relative min-h-[420px] overflow-hidden rounded-t-[2rem] sm:min-h-[520px] lg:min-h-[600px] lg:rounded-l-[2rem] lg:rounded-tr-none">
 //                       <Image
 //                         src={sectionSpeakers[0].image}
@@ -300,7 +298,7 @@
 //                       />
 //                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-black/30" />
 
-//                       <div className="absolute left-6 top-6 flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] backdrop-blur-md">
+//                       <div className="absolute left-6 top-6 flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-2 text-xs font-medium backdrop-blur-md">
 //                         <Mic size={12} className="text-[#9cc58b]" />
 //                         Keynote
 //                       </div>
@@ -308,7 +306,7 @@
 
 //                     <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-14">
 //                       <div>
-//                         <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/40">
+//                         <p className="text-xs font-medium text-white/40">
 //                           Session
 //                         </p>
 //                         <h3 className="mt-4 max-w-md text-3xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-4xl lg:text-5xl">
@@ -321,7 +319,7 @@
 
 //                       <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
 //                         <div>
-//                           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9cc58b]">
+//                           <p className="text-xs font-medium text-[#9cc58b]">
 //                             {sectionSpeakers[0].role}
 //                           </p>
 //                           <p className="mt-2 text-xl font-medium tracking-tight">
@@ -334,7 +332,7 @@
 
 //                         <button
 //                           onClick={() => setSelectedSpeaker(sectionSpeakers[0])}
-//                           className="group/btn flex w-fit items-center gap-3 rounded-full border border-white/20 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition hover:bg-white hover:text-black"
+//                           className="group/btn flex w-fit items-center gap-3 rounded-full border border-white/20 px-5 py-3 text-xs font-medium transition hover:bg-white hover:text-black"
 //                         >
 //                           View profile
 //                           <ArrowUpRight
@@ -367,17 +365,17 @@
 //                             src={speaker.image}
 //                             alt={speaker.name}
 //                             fill
-//                             className="object-cover transition duration-700 group-hover:scale-105"
+//                             className="object-cover transition duration-700"
 //                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
 //                           />
 //                           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-//                           <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white/80 backdrop-blur-md">
+//                           <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur-md">
 //                             {String(index + 1).padStart(2, "0")}
 //                           </div>
 
 //                           <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-//                             <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white/60">
+//                             <p className="mb-1.5 text-xs font-medium text-white/60">
 //                               {speaker.role}
 //                             </p>
 //                             <h3 className="text-xl font-medium tracking-tight sm:text-2xl">
@@ -396,7 +394,7 @@
 
 //                           <button
 //                             onClick={() => setSelectedSpeaker(speaker)}
-//                             className="mt-4 flex w-fit items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-black/60 transition hover:text-[#558244]"
+//                             className="mt-4 flex w-fit items-center gap-2 text-xs font-medium text-black/60 transition hover:text-[#558244]"
 //                           >
 //                             View profile
 //                             <ArrowUpRight size={14} />
@@ -414,11 +412,10 @@
 
 //       {/* ================= BOTTOM CTA ================= */}
 //       <section className="relative overflow-hidden bg-[#111] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-32">
-//         <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-[#558244]/15 blur-3xl" />
-//         <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full border border-white/5" />
+//         //         <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full border border-white/5" />
 
 //         <div className="relative mx-auto max-w-7xl">
-//           <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-white/40">
+//           <p className="flex items-center gap-3 text-xs font-medium text-white/40">
 //             <span className="h-px w-8 bg-white/40" />
 //             Be in the room
 //           </p>
@@ -435,13 +432,13 @@
 //                 Seats are limited and curated to keep farmer and enterprise
 //                 voices visible alongside institutional actors.
 //               </p>
-//               <button className="group flex w-fit items-center gap-3 rounded-full bg-[#558244] px-6 py-4 text-sm font-semibold transition hover:bg-[#659951]">
-//                 Register for the summit
+//               <Link href="/register" className="group flex w-fit items-center gap-3 rounded-full bg-[#558244] px-6 py-4 text-sm font-medium transition hover:bg-[#659951]">
+//                 Register your interest
 //                 <ArrowUpRight
 //                   size={17}
 //                   className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
 //                 />
-//               </button>
+//               </Link>
 //             </div>
 //           </div>
 //         </div>
@@ -463,7 +460,7 @@
 //               exit={{ opacity: 0, y: 20, scale: 0.97 }}
 //               transition={{ duration: 0.25 }}
 //               onClick={(e) => e.stopPropagation()}
-//               className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden overflow-y-auto rounded-[2rem] bg-[#f7f7f3]"
+//               className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden overflow-y-auto rounded-3xl bg-[#f7f7f3]"
 //             >
 //               <button
 //                 onClick={() => setSelectedSpeaker(null)}
@@ -486,7 +483,7 @@
 //                 </div>
 
 //                 <div className="p-7 sm:p-10 lg:p-12">
-//                   <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#558244]">
+//                   <p className="text-xs font-medium text-[#558244]">
 //                     {selectedSpeaker.category}
 //                   </p>
 
@@ -502,7 +499,7 @@
 
 //                   <div className="my-8 h-px bg-black/10" />
 
-//                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/35">
+//                   <p className="text-xs font-medium text-black/35">
 //                     Session
 //                   </p>
 
@@ -530,6 +527,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -537,7 +535,7 @@ import {
   CalendarDays,
   MapPin,
   Mic,
-  Sparkles,
+  MessagesSquare,
   Users,
   X,
 } from "lucide-react";
@@ -560,43 +558,43 @@ const sections = [
     title: "Keynote",
     subtitle: "The opening voice",
     description:
-      "One voice. One perspective. A keynote designed to challenge how we think about the future.",
+      "The opening address on building a food system that is more resilient and inclusive.",
     category: "Keynote Speaker",
     icon: Mic,
   },
   {
     id: "02",
     title: "Panel 01",
-    subtitle: "Builders & innovators",
+    subtitle: "Produce more, lose less",
     description:
-      "Builders, founders and innovators discussing the ideas shaping tomorrow.",
+      "How to grow more and lose less after harvest, through better practice, storage, technology and links to market.",
     category: "Panel 01",
-    icon: Sparkles,
+    icon: MessagesSquare,
   },
   {
     id: "03",
     title: "Panel 02",
-    subtitle: "Creative & capital",
+    subtitle: "Finance and markets",
     description:
-      "Exploring Africa's creative, business and investment opportunities.",
+      "Unlocking money for agribusinesses and connecting them to markets and technology.",
     category: "Panel 02",
-    icon: Sparkles,
+    icon: MessagesSquare,
   },
   {
     id: "04",
     title: "Fireside Chat",
-    subtitle: "An intimate conversation",
+    subtitle: "A closer conversation",
     description:
-      "An intimate conversation about leadership, growth and building with purpose.",
+      "A smaller, more personal conversation with someone working on the food system every day.",
     category: "Fireside Chat",
     icon: Users,
   },
   {
     id: "05",
     title: "Special Guests",
-    subtitle: "Community voices",
+    subtitle: "Special guest address",
     description:
-      "Meet some of the people helping move communities and industries forward.",
+      "Guests sharing the opportunities, the challenges and the way forward.",
     category: "Special Guests",
     icon: Users,
   },
@@ -608,68 +606,66 @@ export default function SpeakersPage() {
   return (
     <main className="min-h-screen bg-[#f7f7f3] text-[#111]">
       {/* ================= HEADER ================= */}
-      <section className="relative overflow-hidden bg-[#101010] px-5 pb-16 pt-28 text-white sm:px-8 sm:pb-20 sm:pt-32 lg:px-12 lg:pb-28 lg:pt-40">
+      <section className="relative overflow-hidden bg-[#102414] px-5 pb-16 pt-28 text-white sm:px-8 sm:pb-20 sm:pt-32 lg:px-12 lg:pb-28 lg:pt-40">
         {/* Decorative rings */}
         <div className="pointer-events-none absolute -bottom-40 -right-24 h-96 w-96 rounded-full border border-white/5" />
         <div className="pointer-events-none absolute -bottom-24 -right-8 h-64 w-64 rounded-full border border-white/5" />
-        <div className="pointer-events-none absolute -top-32 -left-32 h-80 w-80 rounded-full bg-[#558244]/10 blur-3xl" />
-
         <div className="relative mx-auto max-w-7xl">
           {/* Meta row */}
           <div className="mb-10 flex flex-wrap items-center gap-3 sm:mb-14">
-            <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70 backdrop-blur-md">
+            <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/70 backdrop-blur-md">
               <CalendarDays size={13} />
-              4 November 2026
+              2027 · Date TBA
             </span>
-            <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70 backdrop-blur-md">
+            <span className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/70 backdrop-blur-md">
               <MapPin size={13} />
-              LASU Epe Campus, Lagos
+              Venue TBA
             </span>
           </div>
 
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
             <div>
-              <p className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.28em] text-white/50">
+              <p className="mb-6 flex items-center gap-3 text-xs font-medium text-white/50">
                 <span className="h-px w-8 bg-white/40" />
-                Speakers & Voices
+                Speakers
               </p>
 
-              <h1 className="text-[clamp(3rem,8.5vw,7.5rem)] font-medium leading-[0.86] tracking-[-0.06em]">
+              <h1 className="display-heading text-[clamp(3rem,7vw,5.5rem)]">
                 Voices
                 <br />
-                <span className="text-white/35">that move.</span>
+                <span className="text-white/45">in the room</span>
               </h1>
             </div>
 
             <div className="lg:pb-4">
               <p className="max-w-md text-base leading-7 text-white/60 sm:text-lg">
-                Meet the founders, innovators, leaders and creatives coming
-                together to share ideas, challenge perspectives and shape what
-                comes next at EAS 2026.
+                The farmers, business owners, lenders, officials and researchers
+                who&apos;ll share what they know at EAS 2027. We&apos;ll announce
+                the speakers soon.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/10 pt-6">
                 <div>
-                  <p className="text-3xl font-semibold tracking-tight text-white">
+                  <p className="text-3xl font-medium tracking-tight text-white">
                     TBA
                   </p>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                  <p className="mt-1 text-xs font-medium text-white/40">
                     Speakers
                   </p>
                 </div>
                 <div>
-                  <p className="text-3xl font-semibold tracking-tight text-white">
+                  <p className="text-3xl font-medium tracking-tight text-white">
                     {sections.length}
                   </p>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                  <p className="mt-1 text-xs font-medium text-white/40">
                     Programme blocks
                   </p>
                 </div>
                 <div>
-                  <p className="text-3xl font-semibold tracking-tight text-white">
+                  <p className="text-3xl font-medium tracking-tight text-white">
                     1
                   </p>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                  <p className="mt-1 text-xs font-medium text-white/40">
                     Day together
                   </p>
                 </div>
@@ -705,16 +701,16 @@ export default function SpeakersPage() {
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#102414] text-white">
                       <Icon size={18} />
                     </span>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-black/40">
+                    <span className="text-xs font-medium text-black/40">
                       {section.id}
                     </span>
                   </div>
 
                   <div>
-                    <h2 className="text-4xl font-medium tracking-[-0.045em] sm:text-5xl lg:text-6xl">
+                    <h2 className="text-4xl display-heading sm:text-5xl lg:text-6xl">
                       {section.title}
                     </h2>
-                    <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-[#558244]">
+                    <p className="mt-2 text-xs font-medium text-[#558244]">
                       {section.subtitle}
                     </p>
                   </div>
@@ -726,22 +722,20 @@ export default function SpeakersPage() {
 
                 {/* Coming soon placeholder */}
                 {isEmpty && (
-                  <div className="relative overflow-hidden rounded-[2rem] border border-dashed border-black/15 bg-white/50 px-6 py-16 text-center sm:py-20">
-                    <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#558244]/5 blur-3xl" />
+                  <div className="relative overflow-hidden rounded-3xl border border-dashed border-black/15 bg-white/50 px-6 py-16 text-center sm:py-20">
                     <div className="relative mx-auto max-w-md">
                       <span className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#102414]/5 text-[#102414]">
                         <Icon size={22} />
                       </span>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#558244]">
+                      <p className="text-xs font-medium text-[#558244]">
                         To be announced
                       </p>
-                      <h3 className="mt-4 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">
+                      <h3 className="mt-4 text-2xl display-heading sm:text-3xl">
                         Speakers coming soon
                       </h3>
                       <p className="mt-4 text-sm leading-6 text-black/50">
-                        We&apos;re curating an incredible lineup for{" "}
-                        {section.title}. Check back soon — announcements are on
-                        the way.
+                        We&apos;re putting together the speakers for{" "}
+                        {section.title}. We&apos;ll announce them here.
                       </p>
                     </div>
                   </div>
@@ -749,7 +743,7 @@ export default function SpeakersPage() {
 
                 {/* Keynote — full-width feature */}
                 {!isEmpty && isKeynote && (
-                  <article className="group grid overflow-hidden rounded-[2rem] bg-[#111] text-white lg:grid-cols-[1.05fr_0.95fr]">
+                  <article className="group grid overflow-hidden rounded-3xl bg-[#102414] text-white lg:grid-cols-[1.05fr_0.95fr]">
                     <div className="relative min-h-[420px] overflow-hidden rounded-t-[2rem] sm:min-h-[520px] lg:min-h-[600px] lg:rounded-l-[2rem] lg:rounded-tr-none">
                       <Image
                         src={sectionSpeakers[0].image}
@@ -760,7 +754,7 @@ export default function SpeakersPage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-black/30" />
 
-                      <div className="absolute left-6 top-6 flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] backdrop-blur-md">
+                      <div className="absolute left-6 top-6 flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-4 py-2 text-xs font-medium backdrop-blur-md">
                         <Mic size={12} className="text-[#9cc58b]" />
                         Keynote
                       </div>
@@ -768,7 +762,7 @@ export default function SpeakersPage() {
 
                     <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-14">
                       <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-white/40">
+                        <p className="text-xs font-medium text-white/40">
                           Session
                         </p>
                         <h3 className="mt-4 max-w-md text-3xl font-medium leading-[1.05] tracking-[-0.035em] sm:text-4xl lg:text-5xl">
@@ -781,7 +775,7 @@ export default function SpeakersPage() {
 
                       <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#9cc58b]">
+                          <p className="text-xs font-medium text-[#9cc58b]">
                             {sectionSpeakers[0].role}
                           </p>
                           <p className="mt-2 text-xl font-medium tracking-tight">
@@ -794,7 +788,7 @@ export default function SpeakersPage() {
 
                         <button
                           onClick={() => setSelectedSpeaker(sectionSpeakers[0])}
-                          className="group/btn flex w-fit items-center gap-3 rounded-full border border-white/20 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition hover:bg-white hover:text-black"
+                          className="group/btn flex w-fit items-center gap-3 rounded-full border border-white/20 px-5 py-3 text-xs font-medium transition hover:bg-white hover:text-black"
                         >
                           View profile
                           <ArrowUpRight
@@ -827,17 +821,17 @@ export default function SpeakersPage() {
                             src={speaker.image}
                             alt={speaker.name}
                             fill
-                            className="object-cover transition duration-700 group-hover:scale-105"
+                            className="object-cover transition duration-700"
                             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
-                          <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white/80 backdrop-blur-md">
+                          <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur-md">
                             {String(index + 1).padStart(2, "0")}
                           </div>
 
                           <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                            <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white/60">
+                            <p className="mb-1.5 text-xs font-medium text-white/60">
                               {speaker.role}
                             </p>
                             <h3 className="text-xl font-medium tracking-tight sm:text-2xl">
@@ -856,7 +850,7 @@ export default function SpeakersPage() {
 
                           <button
                             onClick={() => setSelectedSpeaker(speaker)}
-                            className="mt-4 flex w-fit items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-black/60 transition hover:text-[#558244]"
+                            className="mt-4 flex w-fit items-center gap-2 text-xs font-medium text-black/60 transition hover:text-[#558244]"
                           >
                             View profile
                             <ArrowUpRight size={14} />
@@ -873,35 +867,34 @@ export default function SpeakersPage() {
       </section>
 
       {/* ================= BOTTOM CTA ================= */}
-      <section className="relative overflow-hidden bg-[#111] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-32">
-        <div className="pointer-events-none absolute -top-32 -right-32 h-96 w-96 rounded-full bg-[#558244]/15 blur-3xl" />
+      <section className="relative overflow-hidden bg-[#102414] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-32">
         <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full border border-white/5" />
 
         <div className="relative mx-auto max-w-7xl">
-          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-white/40">
+          <p className="flex items-center gap-3 text-xs font-medium text-white/40">
             <span className="h-px w-8 bg-white/40" />
             Be in the room
           </p>
 
           <div className="mt-7 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-            <h2 className="max-w-3xl text-[clamp(2.5rem,7vw,7rem)] font-medium leading-[0.9] tracking-[-0.055em]">
+            <h2 className="max-w-3xl display-heading text-[clamp(2.5rem,6vw,5rem)]">
               Come for the
               <br />
-              <span className="text-white/35">conversation.</span>
+              <span className="text-white/45">conversation</span>
             </h2>
 
             <div className="lg:justify-self-end">
               <p className="mb-7 max-w-sm text-sm leading-7 text-white/55">
-                Seats are limited and curated to keep farmer and enterprise
-                voices visible alongside institutional actors.
+                Seats are limited, and we keep them balanced so farmers and
+                small businesses are heard as clearly as the institutions.
               </p>
-              <button className="group flex w-fit items-center gap-3 rounded-full bg-[#558244] px-6 py-4 text-sm font-semibold transition hover:bg-[#659951]">
-                Register for the summit
+              <Link href="/register" className="group flex w-fit items-center gap-3 rounded-full bg-[#558244] px-6 py-4 text-sm font-medium transition hover:bg-[#659951]">
+                Register your interest
                 <ArrowUpRight
                   size={17}
                   className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -923,7 +916,7 @@ export default function SpeakersPage() {
               exit={{ opacity: 0, y: 20, scale: 0.97 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden overflow-y-auto rounded-[2rem] bg-[#f7f7f3]"
+              className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden overflow-y-auto rounded-3xl bg-[#f7f7f3]"
             >
               <button
                 onClick={() => setSelectedSpeaker(null)}
@@ -946,11 +939,11 @@ export default function SpeakersPage() {
                 </div>
 
                 <div className="p-7 sm:p-10 lg:p-12">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#558244]">
+                  <p className="text-xs font-medium text-[#558244]">
                     {selectedSpeaker.category}
                   </p>
 
-                  <h2 className="mt-4 text-4xl font-medium tracking-[-0.05em] sm:text-5xl">
+                  <h2 className="mt-4 text-4xl display-heading sm:text-5xl">
                     {selectedSpeaker.name}
                   </h2>
 
@@ -962,7 +955,7 @@ export default function SpeakersPage() {
 
                   <div className="my-8 h-px bg-black/10" />
 
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/35">
+                  <p className="text-xs font-medium text-black/35">
                     Session
                   </p>
 

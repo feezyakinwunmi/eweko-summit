@@ -6,173 +6,152 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
-  Check,
   Clock3,
   MapPin,
   Sprout,
-  Users,
 } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 
-import Countdown from "@/components/Countdown";
 import SectionHeading from "@/components/SectionHeading";
 import PillarCard from "@/components/PillarCard";
-import { summitPillars, audience } from "@/data/summit";
+import { summitPillars, audience, summitEvent } from "@/data/summit";
 
-
-
+const ease = [0.22, 1, 0.36, 1] as const;
 
 const fadeUp: Variants = {
-hidden: {
-opacity: 0,
-y: 30,
-},
-visible: {
-opacity: 1,
-y: 0,
-transition: {
-duration: 0.6,
-ease: "easeOut",
-},
-},
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
 };
 
+const foodRoute = [
+  { stage: "Production", note: "Where it's grown" },
+  { stage: "Aggregation", note: "Where it's gathered" },
+  { stage: "Logistics", note: "How it moves" },
+  { stage: "Processing", note: "How it keeps" },
+  { stage: "Markets", note: "Where it's sold" },
+  { stage: "Consumption", note: "Where it's eaten" },
+];
+
+const outcomes = [
+  {
+    number: "01",
+    title: "EAS 2027 Communiqué",
+    text: "A short set of recommendations and the commitments people choose to make",
+  },
+  {
+    number: "02",
+    title: "Food Systems Roadmap",
+    text: "A practical first draft, grounded in what's happening in the Southwest",
+  },
+  {
+    number: "03",
+    title: "Action Portfolio",
+    text: "The production, market, infrastructure, finance and policy actions to start with",
+  },
+  {
+    number: "04",
+    title: "Partnership Pipeline",
+    text: "Projects, pilots and funding needs, with names against each one",
+  },
+];
 
 export default function Home() {
   return (
     <main className="overflow-x-hidden">
-    {/* HERO */} <section className="relative min-h-[760px] overflow-hidden bg-[#102414] text-white md:min-h-[850px]"> <Image
-       src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=2200&q=90"
-       alt="Agricultural field and food production"
-       fill
-       priority
-       className="object-cover"
-     />
+      {/* HERO */}
+      <section className="relative min-h-[760px] overflow-hidden bg-[#102414] text-white md:min-h-[860px]">
+        <Image
+          src="https://images.unsplash.com/photo-1509099381441-ea3c0cf98b94?auto=format&fit=crop&w=2200&q=85"
+          alt="Women tending a cassava farm with palm trees behind them"
+          fill
+          priority
+          className="object-cover object-[60%_center]"
+        />
 
+        <div className="hero-overlay absolute inset-0" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#102414] via-transparent to-transparent" />
 
-    <div className="hero-overlay absolute inset-0" />
-
-    <div className="absolute inset-0 bg-gradient-to-t from-[#102414] via-transparent to-transparent" />
-
-    <div className="container-eas relative flex min-h-[760px] items-end pb-14 pt-36 md:min-h-[850px] md:pb-20">
-      <div className="w-full">
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          className="max-w-5xl"
-        >
-          <div className="mb-7 flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] backdrop-blur-md">
-              Eweko Agribusiness Summit 2026
-            </span>
-
-            <span className="rounded-full border border-[#9cc58b]/30 bg-[#558244]/20 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#c6e0ba] backdrop-blur-md">
-              Hybrid Summit
-            </span>
-          </div>
-
-          <h1 className="display-heading text-balance text-5xl font-semibold sm:text-6xl md:text-7xl lg:text-[6.4rem]">
-            Building a more resilient and inclusive food system.
-          </h1>
-
-          <p className="mt-7 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
-            Food Loss and Waste as a Core Pathway to Resilience,
-            Inclusion and Value.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/register"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#558244] px-6 py-3.5 text-sm font-semibold transition hover:bg-[#659951]"
+        <div className="container-eas relative flex min-h-[760px] items-end pb-14 pt-36 md:min-h-[860px] md:pb-20">
+          <div className="w-full">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              className="max-w-4xl"
             >
-              Register for EAS 2026
-              <ArrowUpRight
-                size={17}
-                className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </Link>
+              <p className="mb-6 text-sm font-medium text-[#c6e0ba]">
+                Eweko Agribusiness Summit · Coming in 2027
+              </p>
 
-            <Link
-              href="/sponsorship"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-semibold backdrop-blur-md transition hover:bg-white/15"
+              <h1 className="display-heading text-balance text-5xl sm:text-6xl lg:text-7xl">
+                Building a more resilient and inclusive food system
+              </h1>
+
+              <p className="mt-6 max-w-2xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
+                A one-day summit where farmers, traders, lenders, technology
+                providers and government work out how to grow more food and
+                lose less of it between the farm and the market.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/register"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-[#558244] px-6 text-sm font-medium transition-colors hover:bg-[#659951]"
+                >
+                  Register your interest
+                  <ArrowUpRight size={16} strokeWidth={1.5} />
+                </Link>
+
+                <Link
+                  href="/sponsorship"
+                  className="inline-flex h-12 items-center rounded-full border border-white/20 bg-white/10 px-6 text-sm font-medium backdrop-blur-md transition-colors hover:bg-white/15"
+                >
+                  Become a partner
+                </Link>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.5, ease }}
+              className="mt-12 grid max-w-3xl gap-3 sm:grid-cols-3"
             >
-              Become a partner
-            </Link>
+              {[
+                { icon: CalendarDays, label: "Date", value: summitEvent.date },
+                { icon: MapPin, label: "Venue", value: summitEvent.venue },
+                { icon: Clock3, label: "Format", value: "One-day hybrid summit" },
+              ].map(({ icon: Icon, label, value }) => (
+                <div
+                  key={label}
+                  className="rounded-2xl border border-white/10 bg-black/25 p-5 backdrop-blur-md"
+                >
+                  <Icon size={18} strokeWidth={1.5} className="text-[#9cc58b]" />
+                  <p className="mt-4 text-xs text-white/55">{label}</p>
+                  <p className="mt-1 text-sm font-medium">{value}</p>
+                </div>
+              ))}
+            </motion.div>
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.7 }}
-          className="mt-12 grid max-w-4xl gap-3 sm:grid-cols-[1fr_1fr_1fr] lg:grid-cols-[1fr_1fr_1.4fr]"
-        >
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-5 backdrop-blur-md">
-            <CalendarDays
-              size={19}
-              className="text-[#9cc58b]"
-            />
-
-            <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-white/40">
-              Date
-            </p>
-
-            <p className="mt-1 text-sm font-semibold">
-              4 November 2026
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-5 backdrop-blur-md">
-            <MapPin
-              size={19}
-              className="text-[#9cc58b]"
-            />
-
-            <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-white/40">
-              Venue
-            </p>
-
-            <p className="mt-1 text-sm font-semibold">
-              LASU Epe Campus
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-5 backdrop-blur-md">
-            <Clock3
-              size={19}
-              className="text-[#9cc58b]"
-            />
-
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-white/40">
-              Summit begins in
-            </p>
-
-            <Countdown />
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  </section>
+        </div>
+      </section>
 
       {/* INTRO STRIP */}
-      <section className="border-b border-black/5 bg-white">
-        <div className="container-eas grid grid-cols-1 divide-y divide-black/5 py-2 sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:py-0">
+      <section className="border-b border-black/[0.06] bg-white">
+        <div className="container-eas grid grid-cols-1 divide-y divide-black/[0.06] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {[
-            { number: "250–300", label: "Expected physical participants" },
-            { number: "5", label: "Connected programme pillars" },
-            { number: "1", label: "Day of dialogue and action" },
+            { number: "250–300", label: "people expected in the room" },
+            { number: "5", label: "programme pillars" },
+            { number: "1", label: "day together" },
           ].map(({ number, label }) => (
             <div
               key={label}
-              className="flex flex-col items-center gap-1.5 py-6 text-center sm:flex-row sm:justify-center sm:gap-5 sm:py-8 sm:text-left"
+              className="flex items-baseline justify-center gap-3 py-7 sm:py-8"
             >
-              <span className="shrink-0 text-3xl font-bold tracking-tight text-[#558244] sm:text-4xl">
+              <span className="display-heading text-3xl text-[#3f6a31] tabular-nums sm:text-4xl">
                 {number}
               </span>
-              <span className="text-sm font-medium leading-6 text-[#667066]">
-                {label}
-              </span>
+              <span className="text-sm text-[#5c665c]">{label}</span>
             </div>
           ))}
         </div>
@@ -180,291 +159,220 @@ export default function Home() {
 
       {/* INTRODUCTION */}
       <section className="section-space overflow-hidden">
-        <div className="container-eas grid gap-14 sm:gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeUp}
-            className="relative"
-          >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+        <div className="container-eas grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
               <Image
-                src="/eas.jpeg"
-                alt="Farmer working in an agricultural field"
+                src="https://images.unsplash.com/photo-1734866675564-34463f5dce1e?auto=format&fit=crop&w=1200&q=85"
+                alt="Traders selling tomatoes, peppers and fruit at a busy open market"
                 fill
                 className="object-cover"
               />
             </div>
 
-            <div className="absolute -bottom-5 left-4 right-4 mx-auto w-auto max-w-[82%] rounded-[1.5rem] bg-[#102414] p-5 text-white shadow-2xl sm:left-auto sm:right-[-1.75rem] sm:mx-0 sm:w-[70%] sm:p-6">
-              <Sprout size={24} className="text-[#9cc58b]" />
-              <p className="mt-4 text-xl font-bold tracking-tight sm:text-2xl">
-                Farmer centred.
-              </p>
-              <p className="mt-2 text-sm leading-6 text-white/50">
-                Ecosystem driven. Market connected. Action oriented.
+            <div className="absolute -bottom-5 left-4 right-4 max-w-[82%] rounded-2xl bg-[#102414] p-5 text-white sm:left-auto sm:right-[-1.5rem] sm:w-[68%] sm:p-6">
+              <Sprout size={20} strokeWidth={1.5} className="text-[#9cc58b]" />
+              <p className="display-heading mt-4 text-2xl">Farmer centred</p>
+              <p className="mt-2 text-sm leading-6 text-white/60">
+                Built around the ecosystem, connected to markets and focused on
+                action
               </p>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={fadeUp}
-            className="mt-6 lg:mt-0"
-          >
+          <div className="mt-6 lg:mt-0">
             <SectionHeading
-              eyebrow="Why EAS 2026"
-              title="The food-system challenge is bigger than production."
-              description="Nigeria must produce more food, but it must also retain more of what is already produced."
+              eyebrow="Why this summit"
+              title="Growing more food is only half the problem"
+              description="Nigeria needs to produce more food. It also needs to keep more of what it already grows."
             />
 
-            <div className="mt-7 space-y-5 text-sm leading-7 text-[#667066] sm:mt-8 sm:text-base">
+            <div className="mt-7 space-y-5 text-base leading-7 text-[#5c665c]">
               <p>
-                Low productivity, weak production planning, inconsistent
-                quality, fragmented aggregation, limited processing and
-                preservation, inadequate logistics, market mismatch and weak
-                loss data reinforce one another.
+                Produce spoils on the way to market because storage,
+                processing and transport fall short. Farmers struggle to find
+                buyers at harvest, and buyers struggle to find steady supply of
+                the quality they need. And because loss is rarely measured, it
+                is hard to fix.
               </p>
               <p>
-                EAS 2026 brings these connected issues into one conversation —
-                linking production to markets, infrastructure, finance,
-                technology and policy.
+                EAS 2027 puts these problems on one table, with the people who
+                grow, move, fund, process and regulate food in the same room.
               </p>
             </div>
 
             <Link
               href="/about"
-              className="group mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#558244] sm:mt-8"
+              className="group mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#3f6a31]"
             >
-              Explore the Summit
+              More about the summit
               <ArrowRight
-                size={17}
-                className="transition group-hover:translate-x-1"
+                size={16}
+                strokeWidth={1.5}
+                className="transition-transform group-hover:translate-x-0.5"
               />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* PILLARS */}
-      <section className="bg-[#f5f3ea] py-16 md:py-28">
+      <section className="bg-[#f5f3ea] py-16 md:py-24">
         <div className="container-eas">
           <SectionHeading
-            eyebrow="Programme Architecture"
-            title="Five connected pillars. One food system."
-            description="The Summit looks across the entire production-to-market chain while keeping food loss and waste as a strong cross-cutting component."
+            eyebrow="What we'll talk about"
+            title="Five conversations, one food system"
+            description="From the seed in the ground to the plate, with food loss running through every one of them."
           />
 
-          <div className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
-            {summitPillars.map((pillar, index) => (
-              <motion.div
-                key={pillar.number}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.1 }}
-                variants={{
-                  hidden: { opacity: 0, y: 25 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { delay: index * 0.06, duration: 0.5 },
-                  },
-                }}
-              >
-                <PillarCard {...pillar} />
-              </motion.div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {summitPillars.map((pillar) => (
+              <PillarCard key={pillar.number} {...pillar} />
             ))}
           </div>
 
-          <div className="mt-9 text-center">
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#558244]"
-            >
-              Explore all programme areas
-              <ArrowRight size={17} />
-            </Link>
-          </div>
+          <Link
+            href="/about"
+            className="group mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#3f6a31]"
+          >
+            See every programme area
+            <ArrowRight
+              size={16}
+              strokeWidth={1.5}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
+          </Link>
         </div>
       </section>
 
-      {/* EPE / SOUTHWEST */}
-      <section className="relative overflow-hidden bg-[#102414] py-16 text-white md:py-28">
+      {/* FARM TO PLATE */}
+      <section className="relative overflow-hidden bg-[#102414] py-16 text-white md:py-24">
         <div className="absolute inset-0">
           <Image
-            src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=2000&q=85"
-            alt="Agricultural landscape"
+            src="https://images.unsplash.com/photo-1710149484964-d966b771c204?auto=format&fit=crop&w=2000&q=80"
+            alt=""
             fill
             className="object-cover opacity-20"
           />
-          <div className="absolute inset-0 bg-[#102414]/80" />
+          <div className="absolute inset-0 bg-[#102414]/75" />
         </div>
 
-        <div className="container-eas relative grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center lg:gap-14">
+        <div className="container-eas relative grid gap-12 lg:grid-cols-[1fr_0.75fr] lg:items-center lg:gap-16">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9cc58b]">
-              Why Southwest Nigeria · Why Epe
+            <p className="text-sm font-medium text-[#9cc58b]">
+              Close to where food is grown
             </p>
 
-            <h2 className="display-heading mt-5 max-w-3xl text-3xl font-semibold leading-tight sm:text-5xl md:text-6xl">
-              Bringing the food ecosystem closer to production realities.
+            <h2 className="display-heading mt-4 max-w-2xl text-4xl sm:text-5xl">
+              Following food from the farm to the plate
             </h2>
 
-            <p className="mt-6 max-w-2xl text-sm leading-7 text-white/55 sm:mt-7 sm:text-base sm:leading-8">
-              Epe provides a distinctive setting where farming, fisheries,
-              aggregation, logistics, growing settlements and metropolitan
-              demand meet.
+            <p className="mt-6 max-w-xl text-base leading-7 text-white/65">
+              The first summit, in Epe, Lagos, brought farmers, fishers,
+              aggregators, transporters and market traders into one room. EAS
+              2027 builds on that. We&apos;ll announce where it&apos;s being
+              held soon.
             </p>
 
             <Link
               href="/about"
-              className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#b8d9aa]"
+              className="group mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#b8d9aa]"
             >
-              Why Epe?
-              <ArrowRight size={17} />
+              About the summit
+              <ArrowRight
+                size={16}
+                strokeWidth={1.5}
+                className="transition-transform group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            {[
-              "Production",
-              "Aggregation",
-              "Logistics",
-              "Processing",
-              "Markets",
-              "Consumption",
-            ].map((item, index) => (
-              <div
-                key={item}
-                className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm"
-              >
-                <span className="text-xs font-bold text-[#9cc58b]">
-                  0{index + 1}
-                </span>
-                <span className="text-sm font-semibold">{item}</span>
-              </div>
+          <ol className="relative">
+            <span
+              aria-hidden
+              className="absolute bottom-5 left-[7px] top-5 w-px bg-[#9cc58b]/35"
+            />
+            {foodRoute.map(({ stage, note }, index) => (
+              <li key={stage} className="relative flex items-center gap-5 py-3">
+                <span
+                  aria-hidden
+                  className={`relative z-10 h-[15px] w-[15px] shrink-0 rounded-full border-2 ${
+                    index === 0 || index === foodRoute.length - 1
+                      ? "border-[#9cc58b] bg-[#9cc58b]"
+                      : "border-[#9cc58b] bg-[#102414]"
+                  }`}
+                />
+                <span className="text-base font-medium">{stage}</span>
+                <span className="ml-auto text-sm text-white/50">{note}</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* AUDIENCE */}
       <section className="section-space">
-        <div className="container-eas">
-          <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-            {/* TEXT AREA */}
-            <div className="min-w-0">
-              <SectionHeading
-                eyebrow="Who Should Attend"
-                title="The right people need to be in the room."
-                description="Participation is designed to keep farmer and enterprise voices visible alongside institutional actors."
-              />
+        <div className="container-eas grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <SectionHeading
+              eyebrow="Who should come"
+              title="The people who feed the country, in one room"
+              description="Farmers and small businesses get as much of a say as the institutions do."
+            />
 
-              <div className="mt-7 max-w-xl text-sm leading-7 text-[#667066] sm:mt-8 sm:text-base">
-                <p>
-                  EAS 2026 brings together the people who produce, move,
-                  finance, process, regulate, innovate and connect food to
-                  markets.
-                </p>
-              </div>
+            <p className="mt-6 max-w-md text-base leading-7 text-[#5c665c]">
+              If you grow, move, fund, process, regulate or sell food,
+              there&apos;s a seat for you.
+            </p>
 
-              <Link
-                href="/register"
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#558244] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#466e38] sm:mt-8 sm:w-auto"
-              >
-                Register to attend
-                <ArrowUpRight size={17} />
-              </Link>
-            </div>
+            <Link
+              href="/register"
+              className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#558244] px-6 text-sm font-medium text-white transition-colors hover:bg-[#466e38]"
+            >
+              Register your interest
+              <ArrowUpRight size={16} strokeWidth={1.5} />
+            </Link>
+          </div>
 
-            {/* EXPECTED ATTENDEES */}
-            <div className="min-w-0">
-              <div className="mb-5 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#558244]">
-                    Expected Attendees
-                  </p>
-                  <h3 className="mt-2 text-xl font-bold tracking-tight text-[#102414] sm:text-2xl">
-                    A cross-section of the food ecosystem
-                  </h3>
-                </div>
-                <Users
-                  size={24}
-                  className="hidden shrink-0 text-[#558244] sm:block"
-                />
-              </div>
+          <div>
+            <h3 className="text-sm font-medium text-[#5c665c]">
+              Who you&apos;ll meet
+            </h3>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                {audience.map((item, index) => (
-                  <div
-                    key={item}
-                    className="group flex min-w-0 items-start gap-3 rounded-2xl border border-black/8 bg-white p-4 transition hover:border-[#558244]/30 hover:bg-[#f8faf6] sm:gap-4 sm:p-5"
-                  >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e8efe3] text-[#558244]">
-                      <Check size={15} />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <span className="text-[10px] font-bold tracking-[0.12em] text-[#a4aaa4]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <p className="mt-1 break-words text-sm font-semibold leading-6 text-[#102414] sm:text-[15px]">
-                        {item}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <ul className="mt-4 grid border-t border-black/[0.08] sm:grid-cols-2 sm:gap-x-10">
+              {audience.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-3 border-b border-black/[0.08] py-4 text-base text-[#102414]"
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#558244]" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       {/* OUTCOMES */}
-      <section className="bg-[#e8efe3] py-16 md:py-28">
+      <section className="bg-[#eef2ea] py-16 md:py-24">
         <div className="container-eas">
           <SectionHeading
-            eyebrow="What Comes After"
-            title="The Summit is designed to leave something behind."
-            description="The intended legacy is not a final government policy produced in one day. It is a credible, stakeholder-informed roadmap that identifies priority bottlenecks, actions, responsible actors and partnership opportunities."
+            eyebrow="What comes after"
+            title="What the day should leave behind"
+            description="Nobody writes national policy in a day. The aim is a practical roadmap that the people in the room helped shape: which problems to tackle first, what to do about them, who does it and who can partner on it."
           />
 
-          <div className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                number: "01",
-                title: "EAS 2026 Communiqué",
-                text: "A concise set of recommendations and voluntary commitments.",
-              },
-              {
-                number: "02",
-                title: "Food Systems Roadmap",
-                text: "A practical first draft grounded in the Southwest case.",
-              },
-              {
-                number: "03",
-                title: "Action Portfolio",
-                text: "Priority production, market, infrastructure, finance and policy actions.",
-              },
-              {
-                number: "04",
-                title: "Partnership Pipeline",
-                text: "Potential projects, pilots, finance needs and responsible actors.",
-              },
-            ].map((item) => (
-              <div
-                key={item.number}
-                className="rounded-[1.5rem] bg-white p-6 sm:p-7"
-              >
-                <span className="text-sm font-bold text-[#558244]">
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {outcomes.map((item) => (
+              <div key={item.number} className="rounded-2xl bg-white p-6">
+                <span className="font-mono text-xs text-[#7b7266] tabular-nums">
                   {item.number}
                 </span>
-                <h3 className="mt-6 text-xl font-bold text-[#102414] sm:mt-7">
+                <h3 className="mt-6 text-lg font-medium text-[#102414]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-[#667066]">
+                <p className="mt-2 text-sm leading-6 text-[#5c665c]">
                   {item.text}
                 </p>
               </div>
@@ -475,153 +383,132 @@ export default function Home() {
 
       {/* EXHIBITION / SPONSORSHIP */}
       <section className="section-space">
-        <div className="container-eas">
-          <div className="grid gap-4 lg:grid-cols-2">
-            <div className="group relative min-h-[400px] overflow-hidden rounded-[2rem] sm:min-h-[430px]">
-              <Image
-                src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85"
-                alt="Business networking"
-                fill
-                className="object-cover transition duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102414] via-[#102414]/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-9">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b8d9aa]">
-                  Exhibition
-                </p>
-                <h3 className="mt-4 text-2xl font-semibold sm:text-3xl">
-                  Put your solution where the food system meets.
-                </h3>
-                <p className="mt-4 max-w-md text-sm leading-6 text-white/60">
-                  Showcase products, technologies, services and business
-                  models to a relevant audience.
-                </p>
-                <Link
-                  href="/exhibition"
-                  className="mt-7 inline-flex items-center gap-2 text-sm font-bold"
-                >
-                  Explore exhibition
-                  <ArrowRight size={17} />
-                </Link>
-              </div>
+        <div className="container-eas grid gap-4 lg:grid-cols-2">
+          <div className="relative min-h-[420px] overflow-hidden rounded-3xl">
+            <Image
+              src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85"
+              alt="People talking business around a table"
+              fill
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#102414] via-[#102414]/40 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+              <p className="text-sm font-medium text-[#b8d9aa]">Exhibition</p>
+              <h3 className="display-heading mt-3 text-3xl">
+                Show your solution to the people who need it
+              </h3>
+              <p className="mt-3 max-w-md text-sm leading-6 text-white/70">
+                Products, technology, services and business models, in front of
+                farmers, buyers and investors.
+              </p>
+              <Link
+                href="/exhibition"
+                className="group mt-6 inline-flex items-center gap-2 text-sm font-medium"
+              >
+                About exhibiting
+                <ArrowRight
+                  size={16}
+                  strokeWidth={1.5}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
             </div>
+          </div>
 
-            <div className="group relative min-h-[400px] overflow-hidden rounded-[2rem] bg-[#558244] p-6 text-white sm:min-h-[430px] sm:p-9">
-              <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-              <div className="relative flex h-full flex-col">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/60">
-                  Sponsorship
-                </p>
-                <h3 className="mt-4 max-w-lg text-2xl font-semibold sm:text-4xl">
-                  Partner with a platform built for action.
-                </h3>
-                <p className="mt-5 max-w-md text-sm leading-7 text-white/70">
-                  Multiple partnership routes are available for organisations
-                  contributing to stronger food systems.
-                </p>
+          <div className="flex min-h-[420px] flex-col rounded-3xl bg-[#3f6a31] p-6 text-white sm:p-8">
+            <p className="text-sm font-medium text-white/70">Sponsorship</p>
+            <h3 className="display-heading mt-3 max-w-lg text-3xl sm:text-4xl">
+              Back a summit that&apos;s built for action
+            </h3>
+            <p className="mt-4 max-w-md text-sm leading-6 text-white/75">
+              There are several ways to partner, whatever your organisation
+              brings to a stronger food system.
+            </p>
 
-                <div className="mt-auto pt-10">
-                  <div className="mb-7 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {[
-                      "Strategic",
-                      "Knowledge",
-                      "Finance",
-                      "Technology",
-                      "Market",
-                      "Media",
-                    ].map((item) => (
-                      <div
-                        key={item}
-                        className="rounded-lg border border-white/15 bg-white/10 px-3 py-3 text-center text-[10px] font-semibold"
-                      >
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                  <Link
-                    href="/sponsorship"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#18351d] transition hover:bg-white/90 sm:w-auto"
-                  >
-                    Explore partnership
-                    <ArrowUpRight size={17} />
-                  </Link>
-                </div>
+            <div className="mt-auto pt-10">
+              <div className="mb-6 flex flex-wrap gap-2">
+                {["Strategic", "Knowledge", "Finance", "Technology", "Market", "Media"].map(
+                  (item) => (
+                    <span
+                      key={item}
+                      className="rounded-md border border-white/15 bg-white/10 px-3 py-1.5 text-xs"
+                    >
+                      {item}
+                    </span>
+                  )
+                )}
               </div>
+              <Link
+                href="/sponsorship"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-medium text-[#18351d] transition-colors hover:bg-white/90"
+              >
+                Ways to partner
+                <ArrowUpRight size={16} strokeWidth={1.5} />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* PARTNERS PLACEHOLDER */}
-      <section className="border-y border-black/5 bg-[#fafbf9] py-14 md:py-20">
-        <div className="container-eas">
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#558244]">
-                Partners & Sponsors
-              </p>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#102414]">
-                Organisations powering EAS 2026
-              </h2>
-            </div>
-            <Link
-              href="/partners"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#558244]"
-            >
-              View partners
-              <ArrowRight size={17} />
-            </Link>
+      {/* PARTNERS */}
+      <section className="border-y border-black/[0.06] bg-white py-14 md:py-16">
+        <div className="container-eas flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-sm font-medium text-[#4a7339]">
+              Partners and sponsors
+            </p>
+            <h2 className="display-heading mt-2 text-3xl text-[#102414]">
+              Who&apos;s backing EAS 2027
+            </h2>
+            <p className="mt-3 max-w-xl text-base leading-7 text-[#5c665c]">
+              We&apos;ll name the organisations supporting the 2027 summit
+              here as they come on board. Want yours to be one of them?
+            </p>
           </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 lg:grid-cols-6">
-            {["Partner", "Partner", "Partner", "Partner", "Partner", "Partner"].map(
-              (item, index) => (
-                <div
-                  key={index}
-                  className="flex h-20 items-center justify-center rounded-xl border border-dashed border-black/10 bg-white text-[10px] font-bold uppercase tracking-widest text-black/20 sm:h-24 sm:text-xs"
-                >
-                  {item}
-                </div>
-              )
-            )}
-          </div>
+          <Link
+            href="/partners"
+            className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-[#3f6a31]"
+          >
+            Talk to us about partnering
+            <ArrowRight
+              size={16}
+              strokeWidth={1.5}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
+          </Link>
         </div>
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-[#102414] py-16 text-white md:py-28">
-        <div className="container-eas">
-          <div className="mx-auto max-w-4xl text-center">
-            <Users size={28} className="mx-auto text-[#9cc58b]" />
+      <section className="bg-[#102414] py-16 text-white md:py-24">
+        <div className="container-eas mx-auto max-w-3xl text-center">
+          <h2 className="display-heading text-balance text-4xl sm:text-5xl md:text-6xl">
+            Better food systems start with the right people talking
+          </h2>
 
-            <h2 className="display-heading mt-6 text-3xl font-semibold leading-tight sm:mt-7 sm:text-5xl md:text-7xl">
-              The next chapter of our food system starts with a conversation.
-            </h2>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-white/60">
+            EAS 2027 is a day of ideas, honest conversation, practical
+            solutions and action. We&apos;ll share the date and venue soon.
+          </p>
 
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/50 sm:mt-7 sm:text-base sm:leading-8">
-              Join EAS 2026 in Epe on 4 November for a day of ideas,
-              connections, practical solutions and action.
-            </p>
-
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:mt-9 sm:flex-row">
-              <Link
-                href="/register"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#558244] px-7 py-4 text-sm font-semibold transition hover:bg-[#659951] sm:w-auto"
-              >
-                Register for EAS 2026
-                <ArrowUpRight size={17} />
-              </Link>
-              <Link
-                href="/agenda"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-4 text-sm font-semibold transition hover:bg-white/5 sm:w-auto"
-              >
-                View the agenda
-                <ArrowRight size={17} />
-              </Link>
-            </div>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href="/register"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#558244] px-6 text-sm font-medium transition-colors hover:bg-[#659951]"
+            >
+              Register your interest
+              <ArrowUpRight size={16} strokeWidth={1.5} />
+            </Link>
+            <Link
+              href="/agenda"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium transition-colors hover:bg-white/5"
+            >
+              See the programme
+              <ArrowRight size={16} strokeWidth={1.5} />
+            </Link>
           </div>
         </div>
       </section>
     </main>
   );
-} 
+}

@@ -23,45 +23,44 @@ return (
 {/* Brand */}
 <div>
 <Link href="/" className="inline-block">
-<div className="text-2xl font-bold tracking-tight">
-EWEKO
+<div className="text-2xl font-medium">
+Eweko
 </div>
 
-          <div className="mt-1 text-xs uppercase tracking-[0.25em] text-white/60">
-            Agribusiness Summit 2026
+          <div className="mt-1 text-xs text-white/60">
+            Agribusiness Summit 2027
           </div>
         </Link>
 
         <p className="mt-6 max-w-md text-sm leading-7 text-white/65">
-          Building a more resilient and inclusive food system through
-          stronger markets, better technology, smarter investment and
-          practical partnerships.
+          Working toward a stronger, fairer food system through better
+          markets, useful technology, smarter investment and partnerships
+          that last.
         </p>
 
         <div className="mt-6 flex flex-col gap-3 text-sm text-white/70">
           <div className="flex items-center gap-3">
             <MapPin className="h-4 w-4 text-[#8fb77a]" />
             <span>
-              Olatunji Bello Auditorium, LASU Epe Campus,
-              Epe, Lagos State
+              Venue to be announced
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             <Mail className="h-4 w-4 text-[#8fb77a]" />
-            <span>Contact Eweko Integrated Services</span>
+            <span>summit@ewekoaggregate.com</span>
           </div>
 
           <div className="flex items-center gap-3">
             <Phone className="h-4 w-4 text-[#8fb77a]" />
-            <span>Event enquiries & partnership</span>
+            <span>Event and partnership enquiries</span>
           </div>
         </div>
       </div>
 
       {/* Navigation */}
       <div>
-        <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-white/50">
+        <h3 className="text-sm font-medium text-white/50">
           Explore
         </h3>
 
@@ -81,39 +80,38 @@ EWEKO
 
       {/* Summit */}
       <div>
-        <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-white/50">
-          Summit 2026
+        <h3 className="text-sm font-medium text-white/50">
+          Summit 2027
         </h3>
 
         <div className="mt-6 space-y-4">
           <div>
             <p className="text-sm text-white/50">Date</p>
             <p className="mt-1 text-sm font-medium text-white">
-              4 November 2026
+              2027 · To be announced
             </p>
           </div>
 
           <div>
             <p className="text-sm text-white/50">Format</p>
             <p className="mt-1 text-sm font-medium text-white">
-              One-day Hybrid Summit
+              One-day hybrid summit
             </p>
           </div>
 
           <div>
             <p className="text-sm text-white/50">Focus</p>
             <p className="mt-1 text-sm font-medium leading-6 text-white">
-              Food Loss & Waste as a Core Pathway to Resilience,
-              Inclusion and Value
+              Cutting food loss and waste for a more resilient, inclusive food system
             </p>
           </div>
         </div>
 
         <Link
           href="/register"
-          className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#558244] px-5 py-3 text-sm font-semibold transition hover:bg-[#689752]"
+          className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#558244] px-5 py-3 text-sm font-medium transition hover:bg-[#689752]"
         >
-          Register for EAS 2026
+          Register your interest
           <ArrowUpRight className="h-4 w-4" />
         </Link>
       </div>
@@ -127,7 +125,7 @@ EWEKO
       </p>
 
       <p>
-        Eweko Agribusiness Summit 2026
+        Eweko Agribusiness Summit 2027
       </p>
     </div>
   </div>
